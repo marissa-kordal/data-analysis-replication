@@ -1,0 +1,21 @@
+Variables:,Description:
+Year,Sampling year that each sample was collected.
+Site,Site code corresponding to the identity of unique sites.
+Latitude,Site latitude (degrees)
+Longitude,Site longitude (degrees)
+Active,Salmon farm status of each site at the time of sample collection (1- site contained an active salmon farm; 0- site did not contain an active salmon farm at the time of sampling)
+Atl_eDNA_Centered,Transformed Atlantic salmon eDNA values used in GLMMs. (Inverse of Ct-values were calculated. Inverse Ct-values were centered within each sampling season using the mean and sd calculated for that season. The mean (calculated within each season)  was subtracted from each inverse Ct-value and this difference was divided by the standard deviation (calculated within each season).  
+Atl_eDNA_Ct,Mean Atlantic salmon eDNA Ct-values (from duplicate raw Ct-values extracted from qPCR run)   
+Microparasite_Spp,A unique factor assigned to each microparasite species used to model microparasite-level effects within GLMMs
+Microparasite_Spp_Names,Genus and species for each microparasite surveyed (see below for full microparasite name)
+Binary_Microparasite_Detection,"Binary microparasite detections used in GLMMs, based those sites at which each species was observed based on qPCR results"
+Microparasite_Ct_Value,Mean microparasite Ct-value (from duplicate raw Ct-values extracted from qPCR run) that correspond to the binary detections used in GLMM models
+Cell_Vol,The volume of raw seawater passed through 0.22??m filters to assess cellular (>0.22??m) size fraction microparasites (and Atlantic salmon eDNA)
+Viral_Vol,The volume of FeCl-treated 0.22??m filtrate passed through 0.8??m polycarbonate filters to assess sub-cellular (<0.22??m) size fraction microparasites (ie. viruses)
+Water_Temp,Measured seawater temperatures (degrees Celcius) taken at sampling depth (2m) at the time of sampling
+Salinity,Measured seawater salinity (PPT; parts per thousand) taken at sampling depth (2m) at the time of sampling
+Turbidity,Approximation of seawater turbidity; the depth (m) at which a secchi disc could no longer be observed from the surface recorded at the time of sampling
+Microparasite_rep1_Ct,Raw Ct-value from one of the duplicate qPCR reactions that was used to calculate mean microparasite eDNA Ct
+Microparasite_rep2_Ct,Raw Ct-value from one of the duplicate qPCR reactions that was used to calculate mean microparasite eDNA Ct
+Atl_eDNA_rep1_Ct,Raw Ct-value from one of two duplicate qPCR reactions that was used to calculate mean Atlantic salmon eDNA Ct
+Atl_eDNA_rep2_Ct,Raw Ct-value from one of the duplicate qPCR reactions that was used to calculate mean Atlantic salmon eDNA Ct

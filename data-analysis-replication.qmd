@@ -1,0 +1,317 @@
+---
+title: "data-analysis-replication"
+format: html
+date: 3-31-26
+---
+# Introduction
+### Paper description:
+
+  Salmon aquaculutre has expanded greatly recenlty, with the increased global demand for seafood.  It has expanded so much so that now domesticated salmon production now outnumbers wild salmon production. Salmon also carry many pathogens and can even act as reservior host species, that can maintain and sustain transmission to other host species. Tracking the dynamics of how these parasites might spread is especially challenging in marine systems, where they there are few barries to transmission. This paper sought to evaluate the distribution of a wide array of pathogens in domesticated salmon populations in british columbia where wild salmon are known to occur. 
+  
+  They collected environmental DNA samples at active and inactive salmon farm locations across three years. To do this they filtered between 10-12 liters of water in the field to collect eDNA and then extracted DNA and RNA from viruses. They then analyzed what microparasites were present by quantitative PCR of 39 different pathogens as well as Atlantic salmon DNA. The dataset included information about year, site, site status (active farm or inactive), if a microparasite was detected, the Ct value of both the atlantic salmon and microparasite DNA, and environmental parameters such as water temperature, salinity and turbidity. 
+  
+  They conducted many statistical analysis of their data including raw qPCR detection of pathogen eDNA by phylum and species. They completed summary statistics for temperature, salinity, turbidity and filtrion volume to ensure there were no differences across site status and sampling years. For inferential statistics they modeled the presence of pathogen DNA using generalized linear mixed-effects models as a response to farm activity (active vs empty) and also Atlantic salmon DNA. They additionally evaluated the support for each model using Akaike's information criterion, comparing the models to the null model including only random effects. They also derived odds ratios from the GLMM model fits to quantify the strength and direction of the association between pathogen eDNA detections and salmon farm status and relative salmon eDNA concentrations. They additionally evaluated the pathogen-specific odds ratios in relation to salmon farm status and relative Atlantic salmon eDNA concentrations.
+  
+  They found that the probability of detecting pathogen eDNA was higher at active salmon farms than inactive salmon farms and higher where domesticated atlantic salmon eDNA concentration was higher. Their findings suggest that the salmon at salmon farms may serve as a reserviour for multiple different pathogens, which can elevate infectious risk to wild salmon and other fish. 
+
+  
+### Below, I replicated five different analyses that were completed by the authors. 
+
+
+1) I recreated the visualization that was completed of the raw qPCR detections of pathogen eDNA separated by phylumm, at active and inactive sites across all three sampling years. 
+
+2) I modeled the presence of pathogen DNA as a binary variable (present or absent) per site using GLMM that included effects fixed effects from farm activity 
+
+3) I modeled the presence of pathogen DNA as a binary variable per site using GLMM that included fixed effects for Atlantic Salmon eDNA. 
+
+4) I Quantitfied the strength and direction of the association between pathogen eDNA detections and salmon farm status and relative Atlantic salmon eDNA concentration based on the odds ratios derived from the GLMM model fits. 
+
+5) Completed summary statistics of salinity, water temperature, and turbidity comparing across inactive and active sites 
+
+Load in the data and required packages
+
+```{r message=FALSE}
+#packages which might not be installed - fishualize and mixed up, which can be installed using "remotes::install_github('m-clark/mixedup')"
+
+
+# Required Packages
+require(lme4)
+require(bbmle)
+require(glmmTMB)
+library(tidyverse)
+library(ggplot2)
+library(fishualize)
+library(mixedup)
+library(broom)
+
+#read in your data set and look at the file
+d <- read_csv("data/Shea_Supp_Data_File.csv", col_names = TRUE)
+
+head(d)
+
+```
+
+## Recreation of raw qPCR detections  
+
+The first thing I reanalyzed was the visualization from figure 2 of the paper, depicting the raw qPCR detections of pathogen eDNA separated by phylum at active and inactive sites across all three sampling years. This analysis replication was successful in that the graphs that were created have the same trends between them although the numbers seem a bit off. The figure I created seemed to have less total counts for qPCR detections and one of the classifications is (cnidaria) is not represented. I think that this is most likely due to the fact that in the actual data file that they provided, they only species indication was given by abbreviations. They provided the full species name in the metadata but the other information like classification and what type of agent. So I had to use information from supplementary table 3, which lists the agent, classification and species name and then merge it together with the species name abbreviation and then add those columns to the origianl data set. In doing that I may have lost some information if there was an issue with the species name or something. There was also no information on how these data were reported. For the replicability of this analysis, there was no R code provided for the data wrangling, no information in the paper how these analysis were done and no R code on how to create the plot that they reported. 
+
+
+```{r}
+
+#since this data was not included in the data set published, I had to take the agent and classification from a supplementary data table and do some data wrangling to analyze this. 
+
+#I created two data sets including the pathogen species name and abbreviation and then a data set that includes the pathogen name, agent and class 
+
+path_name_abbr <- read_csv("data/pathogen_name_abbr.csv", col_names = TRUE) #read in data sets including pathogen name and abbreviation
+path_agent_class <- read_csv("data/pathogen_agent_class.csv", col_names = TRUE) #read in data set including pathogen name, agent and class
+
+head(path_name_abbr)
+head(path_agent_class)
+
+
+names(path_name_abbr)
+names(path_agent_class)
+
+#rename columns so they match and can be joined
+path_name_abbr <- rename(path_name_abbr, pathogen_abbr = `Pathogen Abbreviation:`) %>%
+  rename(species_name = `Unabbreviated Species Name`)
+
+path_agent_class <- rename(path_agent_class, species_name = organism)
+
+d <- rename(d, pathogen_abbr = Microparasite_Spp_Names)
+
+#join the columns together
+joined <- full_join(path_agent_class, path_name_abbr, by = "species_name")
+
+names(d)
+
+d_new <- full_join(joined, d, by = "pathogen_abbr") #create the dataset you will use to create the plot
+
+##filter and summarize to count the detections of each parasite by raw qPCR detections of pathogen eDNA separated by phylum 
+
+filter_d <- d_new %>%
+  select(agent, classification, species_name, pathogen_abbr, Year, Site, Active, Microparasite_Spp,  Binary_Microparasite_Detection, Microparasite_Ct_Value) %>% #selecting columns that are needed
+  drop_na(Binary_Microparasite_Detection) %>%
+  group_by(Year, Active, agent, classification)%>%
+  summarise(count = sum(Binary_Microparasite_Detection == "1")) %>%
+  drop_na() %>%
+  mutate("yearstatus" = paste(Year, Active))
+  
+#now need to make the plot for this - just need to change the colors
+#if not installed, install package "fishualize"
+
+
+phylum_barchart1 <- filter_d %>% 
+  ggplot(aes(x = factor(yearstatus, levels = c("2016 1", "2016 0", "2017 1", "2017 0", "2018 1", "2018 0")), y = count, fill = classification)) +
+  geom_col() +
+  scale_fill_fish_d(option = "Pseudochromis_aldabraensis")+
+  theme_classic() +
+  ylim(0,150) +
+  ylab("Count")+
+  xlab("2016                           2017                             2018") +
+  scale_x_discrete(labels = c("Active", "Inactive", "Active", "Inactive", "Active", "Inactive")) 
+
+#ggsave("figures/myfigure.jpg", width = 6, height = 4, dpi = 300)
+
+#| out-width: "40%"
+knitr::include_graphics("images/myfigure.jpg")
+
+#| out-width: "40%"
+knitr::include_graphics("images/paperfigure.jpg")
+```
+
+## Reanalysis of modeling the presence of pathogen DNA as a binary variable per site using GLMM that included effects from farm activity and Atlantic Salmon eDNA and then comparing model fits. 
+
+During this reanalysis I successfully recreated the same trends and results that the authors reported however similar to the visualization the numbers I got were slightly off from what the paper reported. This was definitley the hardest analysis to recreate as we have just started talking about generalized linear models in class I hadn't had any previous experience with them before. This set of analysis was the only set that the data and provided R script were set up and ready to run. When I noticed that my numbers were different from the papers, I ran the analysis that they did and their numbers were followed the same trends but did not match exactly. On dryad where the data was uploaded there were a few version uploads so maybe they changed a few things in the spreadsheet which would account for the different results. However, there was still a small issue as the numbers from running their R script and my R script are sligtly different. 
+
+```{r}
+
+# Subset dataframe to include only microparasites that were detected at one or more sites (Exclude all species that were negative across all sites and all seasons)
+# Pathogen Spp 1-22 were detected at one or more sites
+
+#read in the data set again
+d <- read_csv("data/Shea_Supp_Data_File.csv", col_names = TRUE)
+
+head(d)
+
+detect_micro_para <- d %>%
+  filter(Microparasite_Spp < 23) %>%
+  select(Year, Site, Active, Atl_eDNA_Centered, Binary_Microparasite_Detection, Microparasite_Spp, Microparasite_Spp_Names) %>%
+  mutate(Microparasite_Spp = as.factor(Microparasite_Spp)) %>%
+  mutate(Year = as.factor(Year)) %>%
+  mutate(Site = as.factor(Site)) %>%
+  mutate(Binary_Microparasite_Detection = as.factor(Binary_Microparasite_Detection))
+
+#in dplyr, in the dataset, they said that microparasites spps 1-22 were found, so I filtered and kept all rows where Microparasite_spps were lower than 23. 
+
+#“We modelled the presence of pathogen DNA as a binary variable ( present or absent) per site using a generalized linear mixed-effects model (GLMM) with a binomial error distribution, that included fixed effects for farm activity (active versus empty) or Atlantic salmon eDNA (continuous), and random effects for site (intercept) and species (intercept and slope).”
+
+#Binary_microparasite_detection, Site, year, fixed effects - Active (farm activity), atlantic salmon eDNA (Atl_eDNA_Centered), random effects (site and species), Microparasite_Spp, Microparasite_Spp_Names
+#then need to winnow down the data set to include only the variables needed in the model.
+
+#now make the models needed using the glmmTMB package as specified in the paper. 
+
+#create a null model with only the random effects
+#the random effects are site and species and year this samples were taken.
+m_null <- glmmTMB(Binary_Microparasite_Detection ~ Year-1 + (1|Site) + (1|Microparasite_Spp), family = "binomial", data = detect_micro_para)
+
+summary(m_null)
+
+#model exploring the effect of site status on the detection of microparasites
+m_activity <- glmmTMB(Binary_Microparasite_Detection ~ Year-1 + Active + (1|Site) + (1|Microparasite_Spp), family = "binomial", data = detect_micro_para)
+
+summary(m_activity)
+
+#model exploring the effect of presence of salmon eDNA on the detection of microparasites
+m_salmon_eDNA <- glmmTMB(Binary_Microparasite_Detection ~ Year-1 + Atl_eDNA_Centered + (1|Site) +(1|Microparasite_Spp), family = "binomial", data = detect_micro_para)
+
+summary(m_salmon_eDNA)
+
+
+#compare site status model and salmon eDNA model to the null model
+bbmle::AICctab(m_salmon_eDNA, m_activity, m_null, logLik=T,base=TRUE, weights=TRUE, nobs=134)
+
+model_output <- read_csv("data/model_output.csv")
+knitr::kable(model_output)
+
+# Table 1. A Summary of fit of generalized linear mixed effects models from multi-year analysis. 
+```
+
+## Reanalysis of association between pathogen eDNA detections and salmon farm status and relative Atlantic salmon eDNA concentrations by odds ratio and 95% confidence interval. 
+
+This analysis was derived from the GLMMs that I previously made. Again my results support the conclusions the authors made, that there was a higher probability of detecting pathogens near active salmon farms than inactive salmon farms and where atlantic samlon eDNA is more abundant. However again the numbers I got are different from the ones reported in the paper. This isn't all that surprising of a result as the estimates and standard errors derived in the model that I created are different from the ones reported in the papers. This replication was successful as it did still achieve the same conclusions the authors drew for their study. While these analysis were discussed in the data analysis methodology, there was no accompanying R code provided to replicate this data.  
+
+
+```{r}
+#calculate the odds ratio and 95% confidence interval derived from the GLMM to quantify the strength and direction of the association between pathogen eDNA detections and salmon farm status and relative Atlantic salmon eDNA concentration. 
+
+#summarize the estimate and SE from the models using summarise_model function from mixedup
+
+site_status_r <- mixedup::summarise_model(m_activity)
+
+salmon_eDNA_e <- mixedup::summarise_model(m_salmon_eDNA)
+
+
+#calculating the odds ratio and 95% CI for activity
+
+beta_a <- 0.75
+se_a <- 0.18
+
+(or_a <- exp(beta_a))
+(lower_ci_a <- exp(beta_a - 1.96 * se_a))
+(upper_ci_a <- exp(beta_a + 1.96 * se_a))
+
+#calculating the odds ratio and 95% CI of salmon_eDNA
+
+beta_s <- 0.42
+se_s <- 0.08
+
+(or_s <- exp(beta_s))
+(lower_ci_s <- exp(beta_s - 1.96 * se_s))
+(upper_ci_s <- exp(beta_s + 1.96 * se_s))
+
+#Table 2. Parameter estimates and standard error estimates from fitted GLMM's
+
+#     Model              Beta     SE    Odds Ratios     95% CI
+#  Site Status           0.75    0.18      2.18       1.49, 3.01
+# Atlantic salmon eDNA   0.42    0.08      1.52       1.30, 1.78
+
+```
+
+
+
+##  Summary statistics for temperature, salinity, and Secchi disc measurements across sampling sites and sampling years. 
+
+This replication was also successful and I even got some of the same numbers that were reported in the original paper. As with all the other replications I completed some of the numbers differed slightly but all the significance was the same across all data that was replicated. This data showed that there were not differences between environmental parameters from the active and inactive sites sampled within years. This data was reported in the results section but there was no mention in the methodology section of how this was calculated or analyzed. They did not even mention that they did two-sample t-tests in the paper. In addition to not mentioning these analysis in the paper, there was no reported R code and a lot of data wrangling needed to be completed so that I could replicate this analysis. Some of the information may have been lost in the process of data wrangling and which most likely the reason that some of the numbers I got were slightly different. 
+
+
+```{r}
+d <- read_csv("data/Shea_Supp_Data_File.csv", col_names = TRUE)
+
+head(d)
+names(d)
+#data wrangling to be able to take the mean and SD of water temp, salinity and turbidity
+
+d2 <- d %>%
+  select(Year, Site, Water_Temp, Salinity, Turbidity, Active)%>%
+  group_by(Year, Active)%>%
+  drop_na(Turbidity)%>%
+  summarize(mean_water_temp = mean(Water_Temp),
+            mean_salinity = mean(Salinity),
+            mean_turbidity = mean(Turbidity),
+            water_temp_sd = sd(Water_Temp),
+            salinity_sd = sd(Salinity),
+            Turbidity_sd = sd(Turbidity))
+
+d2
+
+d3 <- d %>%
+  select(Year, Site, Water_Temp, Salinity, Turbidity, Active)%>%
+  group_by(Year)%>%
+  drop_na(Turbidity)%>%
+  summarize(mean_water_temp = mean(Water_Temp),
+            mean_salinity = mean(Salinity),
+            mean_turbidity = mean(Turbidity),
+            water_temp_sd = sd(Water_Temp),
+            salinity_sd = sd(Salinity),
+            Turbidity_sd = sd(Turbidity))
+
+d3
+
+# two sample t-tests to test for differences between active and inactive sites of varying environmental variables
+
+d5 <- d %>%
+  mutate("yearsite" = paste(Year, Site)) %>%
+  select(yearsite, Water_Temp, Salinity, Turbidity, Active, Year) %>%
+  distinct() %>%
+  filter(Year == "2016")
+
+t.test(Water_Temp ~ Active, data = d5)
+t.test(Salinity ~ Active, data = d5)
+t.test(Turbidity ~ Active, data = d5)
+
+d6 <- d %>%
+  mutate("yearsite" = paste(Year, Site)) %>%
+  select(yearsite, Water_Temp, Salinity, Turbidity, Active, Year) %>%
+  distinct() %>%
+  filter(Year == "2017")
+
+t.test(Water_Temp ~ Active, data = d6)
+t.test(Salinity ~ Active, data = d6)
+t.test(Turbidity ~ Active, data = d6)
+
+
+d7 <- d %>%
+  mutate("yearsite" = paste(Year, Site)) %>%
+  select(yearsite, Water_Temp, Salinity, Turbidity, Active, Year) %>%
+  distinct() %>%
+  filter(Year == "2018")
+
+t.test(Water_Temp ~ Active, data = d7)
+t.test(Salinity ~ Active, data = d7)
+t.test(Turbidity ~ Active, data = d7)
+
+
+summary_stats_table <- read_csv("data/summary_stats.csv")
+
+summary_stats_table <- summary_stats_table %>%
+  select(-c("...6"))
+
+knitr::kable(summary_stats_table, align = "ccccc")
+
+```
+
+
+## Dictionary 
+
+```{r message=FALSE}	
+
+dictionary <- read_csv("data/dict_variables.csv", col_names = TRUE)
+pathogen_abbr <- read_csv("data/pathogen_abbr.csv", col_names = TRUE)
+
+knitr::kable(dictionary)
+knitr::kable(pathogen_abbr)
+```
+
+
+

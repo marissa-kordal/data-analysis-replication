@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-03-31">
+
+<title>data-analysis-replication</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="data-analysis-replication_files/libs/clipboard/clipboard.min.js"></script>
+<script src="data-analysis-replication_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="data-analysis-replication_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="data-analysis-replication_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="data-analysis-replication_files/libs/quarto-html/popper.min.js"></script>
+<script src="data-analysis-replication_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="data-analysis-replication_files/libs/quarto-html/anchor.min.js"></script>
+<link href="data-analysis-replication_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="data-analysis-replication_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="data-analysis-replication_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="data-analysis-replication_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="data-analysis-replication_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">data-analysis-replication</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">March 31, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<section id="paper-description" class="level3">
+<h3 class="anchored" data-anchor-id="paper-description">Paper description:</h3>
+<p>Salmon aquaculutre has expanded greatly recenlty, with the increased global demand for seafood. It has expanded so much so that now domesticated salmon production now outnumbers wild salmon production. Salmon also carry many pathogens and can even act as reservior host species, that can maintain and sustain transmission to other host species. Tracking the dynamics of how these parasites might spread is especially challenging in marine systems, where they there are few barries to transmission. This paper sought to evaluate the distribution of a wide array of pathogens in domesticated salmon populations in british columbia where wild salmon are known to occur.</p>
+<p>They collected environmental DNA samples at active and inactive salmon farm locations across three years. To do this they filtered between 10-12 liters of water in the field to collect eDNA and then extracted DNA and RNA from viruses. They then analyzed what microparasites were present by quantitative PCR of 39 different pathogens as well as Atlantic salmon DNA. The dataset included information about year, site, site status (active farm or inactive), if a microparasite was detected, the Ct value of both the atlantic salmon and microparasite DNA, and environmental parameters such as water temperature, salinity and turbidity.</p>
+<p>They conducted many statistical analysis of their data including raw qPCR detection of pathogen eDNA by phylum and species. They completed summary statistics for temperature, salinity, turbidity and filtrion volume to ensure there were no differences across site status and sampling years. For inferential statistics they modeled the presence of pathogen DNA using generalized linear mixed-effects models as a response to farm activity (active vs empty) and also Atlantic salmon DNA. They additionally evaluated the support for each model using Akaike’s information criterion, comparing the models to the null model including only random effects. They also derived odds ratios from the GLMM model fits to quantify the strength and direction of the association between pathogen eDNA detections and salmon farm status and relative salmon eDNA concentrations. They additionally evaluated the pathogen-specific odds ratios in relation to salmon farm status and relative Atlantic salmon eDNA concentrations.</p>
+<p>They found that the probability of detecting pathogen eDNA was higher at active salmon farms than inactive salmon farms and higher where domesticated atlantic salmon eDNA concentration was higher. Their findings suggest that the salmon at salmon farms may serve as a reserviour for multiple different pathogens, which can elevate infectious risk to wild salmon and other fish.</p>
+</section>
+<section id="below-i-replicated-five-different-analyses-that-were-completed-by-the-authors." class="level3">
+<h3 class="anchored" data-anchor-id="below-i-replicated-five-different-analyses-that-were-completed-by-the-authors.">Below, I replicated five different analyses that were completed by the authors.</h3>
+<ol type="1">
+<li><p>I recreated the visualization that was completed of the raw qPCR detections of pathogen eDNA separated by phylumm, at active and inactive sites across all three sampling years.</p></li>
+<li><p>I modeled the presence of pathogen DNA as a binary variable (present or absent) per site using GLMM that included effects fixed effects from farm activity</p></li>
+<li><p>I modeled the presence of pathogen DNA as a binary variable per site using GLMM that included fixed effects for Atlantic Salmon eDNA.</p></li>
+<li><p>I Quantitfied the strength and direction of the association between pathogen eDNA detections and salmon farm status and relative Atlantic salmon eDNA concentration based on the odds ratios derived from the GLMM model fits.</p></li>
+<li><p>Completed summary statistics of salinity, water temperature, and turbidity comparing across inactive and active sites</p></li>
+</ol>
+<p>Load in the data and required packages</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#packages which might not be installed - fishualize and mixed up, which can be installed using "remotes::install_github('m-clark/mixedup')"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Required Packages</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">require</span>(lme4)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">require</span>(bbmle)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">require</span>(glmmTMB)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(fishualize)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(mixedup)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#read in your data set and look at the file</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Shea_Supp_Data_File.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 20
+   Year  Site Latitude Longitude Active Atl_eDNA_Centered Atl_eDNA_Ct
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;
+1  2016     1     50.9     -127.      0            -0.561          NA
+2  2016     2     50.9     -127.      0            -0.561          NA
+3  2016     3     50.9     -127.      0            -0.561          NA
+4  2016     4     50.9     -127.      1            -0.561          NA
+5  2016     5     50.8     -127.      0            -0.561          NA
+6  2016     6     50.8     -127.      0            -0.561          NA
+# ℹ 13 more variables: Microparasite_Spp &lt;dbl&gt;, Microparasite_Spp_Names &lt;chr&gt;,
+#   Binary_Microparasite_Detection &lt;dbl&gt;, Microparasite_Ct_Value &lt;dbl&gt;,
+#   Cell_Vol &lt;dbl&gt;, Viral_Vol &lt;dbl&gt;, Water_Temp &lt;dbl&gt;, Salinity &lt;dbl&gt;,
+#   Turbidity &lt;dbl&gt;, Rep1_Microparasite_Ct &lt;dbl&gt;, Rep2_Microparasite_Ct &lt;dbl&gt;,
+#   Rep1_Atl_Ct &lt;dbl&gt;, Rep2_Atl_Ct &lt;dbl&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="recreation-of-raw-qpcr-detections" class="level2">
+<h2 class="anchored" data-anchor-id="recreation-of-raw-qpcr-detections">Recreation of raw qPCR detections</h2>
+<p>The first thing I reanalyzed was the visualization from figure 2 of the paper, depicting the raw qPCR detections of pathogen eDNA separated by phylum at active and inactive sites across all three sampling years. This analysis replication was successful in that the graphs that were created have the same trends between them although the numbers seem a bit off. The figure I created seemed to have less total counts for qPCR detections and one of the classifications is (cnidaria) is not represented. I think that this is most likely due to the fact that in the actual data file that they provided, they only species indication was given by abbreviations. They provided the full species name in the metadata but the other information like classification and what type of agent. So I had to use information from supplementary table 3, which lists the agent, classification and species name and then merge it together with the species name abbreviation and then add those columns to the origianl data set. In doing that I may have lost some information if there was an issue with the species name or something. There was also no information on how these data were reported. For the replicability of this analysis, there was no R code provided for the data wrangling, no information in the paper how these analysis were done and no R code on how to create the plot that they reported.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#since this data was not included in the data set published, I had to take the agent and classification from a supplementary data table and do some data wrangling to analyze this. </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#I created two data sets including the pathogen species name and abbreviation and then a data set that includes the pathogen name, agent and class </span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>path_name_abbr <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/pathogen_name_abbr.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>) <span class="co">#read in data sets including pathogen name and abbreviation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 39 Columns: 2
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (2): Pathogen Abbreviation:, Unabbreviated Species Name
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>path_agent_class <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/pathogen_agent_class.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>) <span class="co">#read in data set including pathogen name, agent and class</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 41 Columns: 3
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (3): agent, classification, organism
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(path_name_abbr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 2
+  `Pathogen Abbreviation:` `Unabbreviated Species Name`                         
+  &lt;chr&gt;                    &lt;chr&gt;                                                
+1 I_hoferi                 Ichthyophonus hoferi                                 
+2 K_thyrsites              Kudoa thyrsites                                      
+3 P_pseudobranchicola      Parvicapsula pseudobranchicola                       
+4 P_kabatai                Parvicapsula kabatai                                 
+5 F_margolisi              Facilispora margolisi                                
+6 D_lepeophtherii          Desmozoon lepeophtherii (syn. Paranucleospora therid…</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(path_agent_class)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  agent     classification  organism                  
+  &lt;chr&gt;     &lt;chr&gt;           &lt;chr&gt;                     
+1 Eukaryote Chordata        Salmo salar               
+2 Eukaryote Chordata        Salmo salar               
+3 Eukaryote Choanozoa       Sphaerothecum destructuens
+4 Eukaryote Choanozoa       Ichthyophonus hoferi      
+5 Eukaryote Platyhelminthes Nanophyetus salmincola    
+6 Eukaryote Eudiscosea      Neoparamoeba perurans     </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(path_name_abbr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Pathogen Abbreviation:"     "Unabbreviated Species Name"</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(path_agent_class)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "agent"          "classification" "organism"      </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#rename columns so they match and can be joined</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>path_name_abbr <span class="ot">&lt;-</span> <span class="fu">rename</span>(path_name_abbr, <span class="at">pathogen_abbr =</span> <span class="st">`</span><span class="at">Pathogen Abbreviation:</span><span class="st">`</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">species_name =</span> <span class="st">`</span><span class="at">Unabbreviated Species Name</span><span class="st">`</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>path_agent_class <span class="ot">&lt;-</span> <span class="fu">rename</span>(path_agent_class, <span class="at">species_name =</span> organism)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">rename</span>(d, <span class="at">pathogen_abbr =</span> Microparasite_Spp_Names)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="co">#join the columns together</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>joined <span class="ot">&lt;-</span> <span class="fu">full_join</span>(path_agent_class, path_name_abbr, <span class="at">by =</span> <span class="st">"species_name"</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Year"                           "Site"                          
+ [3] "Latitude"                       "Longitude"                     
+ [5] "Active"                         "Atl_eDNA_Centered"             
+ [7] "Atl_eDNA_Ct"                    "Microparasite_Spp"             
+ [9] "pathogen_abbr"                  "Binary_Microparasite_Detection"
+[11] "Microparasite_Ct_Value"         "Cell_Vol"                      
+[13] "Viral_Vol"                      "Water_Temp"                    
+[15] "Salinity"                       "Turbidity"                     
+[17] "Rep1_Microparasite_Ct"          "Rep2_Microparasite_Ct"         
+[19] "Rep1_Atl_Ct"                    "Rep2_Atl_Ct"                   </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>d_new <span class="ot">&lt;-</span> <span class="fu">full_join</span>(joined, d, <span class="at">by =</span> <span class="st">"pathogen_abbr"</span>) <span class="co">#create the dataset you will use to create the plot</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="do">##filter and summarize to count the detections of each parasite by raw qPCR detections of pathogen eDNA separated by phylum </span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>filter_d <span class="ot">&lt;-</span> d_new <span class="sc">%&gt;%</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(agent, classification, species_name, pathogen_abbr, Year, Site, Active, Microparasite_Spp,  Binary_Microparasite_Detection, Microparasite_Ct_Value) <span class="sc">%&gt;%</span> <span class="co">#selecting columns that are needed</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Binary_Microparasite_Detection) <span class="sc">%&gt;%</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Year, Active, agent, classification)<span class="sc">%&gt;%</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">count =</span> <span class="fu">sum</span>(Binary_Microparasite_Detection <span class="sc">==</span> <span class="st">"1"</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">"yearstatus"</span> <span class="ot">=</span> <span class="fu">paste</span>(Year, Active))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by Year, Active, agent, and classification.
+ℹ Output is grouped by Year, Active, and agent.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(Year, Active, agent, classification))` for
+  per-operation grouping (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#now need to make the plot for this - just need to change the colors</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co">#if not installed, install package "fishualize"</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>phylum_barchart1 <span class="ot">&lt;-</span> filter_d <span class="sc">%&gt;%</span> </span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(yearstatus, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"2016 1"</span>, <span class="st">"2016 0"</span>, <span class="st">"2017 1"</span>, <span class="st">"2017 0"</span>, <span class="st">"2018 1"</span>, <span class="st">"2018 0"</span>)), <span class="at">y =</span> count, <span class="at">fill =</span> classification)) <span class="sc">+</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_fish_d</span>(<span class="at">option =</span> <span class="st">"Pseudochromis_aldabraensis"</span>)<span class="sc">+</span></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>() <span class="sc">+</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="dv">0</span>,<span class="dv">150</span>) <span class="sc">+</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Count"</span>)<span class="sc">+</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">xlab</span>(<span class="st">"2016                           2017                             2018"</span>) <span class="sc">+</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_discrete</span>(<span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Active"</span>, <span class="st">"Inactive"</span>, <span class="st">"Active"</span>, <span class="st">"Inactive"</span>, <span class="st">"Active"</span>, <span class="st">"Inactive"</span>)) </span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a><span class="co">#ggsave("figures/myfigure.jpg", width = 6, height = 4, dpi = 300)</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: "40%"</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"images/myfigure.jpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="images/myfigure.jpg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">#| out-width: "40%"</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">include_graphics</span>(<span class="st">"images/paperfigure.jpg"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="images/paperfigure.jpg" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="reanalysis-of-modeling-the-presence-of-pathogen-dna-as-a-binary-variable-per-site-using-glmm-that-included-effects-from-farm-activity-and-atlantic-salmon-edna-and-then-comparing-model-fits." class="level2">
+<h2 class="anchored" data-anchor-id="reanalysis-of-modeling-the-presence-of-pathogen-dna-as-a-binary-variable-per-site-using-glmm-that-included-effects-from-farm-activity-and-atlantic-salmon-edna-and-then-comparing-model-fits.">Reanalysis of modeling the presence of pathogen DNA as a binary variable per site using GLMM that included effects from farm activity and Atlantic Salmon eDNA and then comparing model fits.</h2>
+<p>During this reanalysis I successfully recreated the same trends and results that the authors reported however similar to the visualization the numbers I got were slightly off from what the paper reported. This was definitley the hardest analysis to recreate as we have just started talking about generalized linear models in class I hadn’t had any previous experience with them before. This set of analysis was the only set that the data and provided R script were set up and ready to run. When I noticed that my numbers were different from the papers, I ran the analysis that they did and their numbers were followed the same trends but did not match exactly. On dryad where the data was uploaded there were a few version uploads so maybe they changed a few things in the spreadsheet which would account for the different results. However, there was still a small issue as the numbers from running their R script and my R script are sligtly different.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Subset dataframe to include only microparasites that were detected at one or more sites (Exclude all species that were negative across all sites and all seasons)</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pathogen Spp 1-22 were detected at one or more sites</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="co">#read in the data set again</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Shea_Supp_Data_File.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 5226 Columns: 20
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr  (1): Microparasite_Spp_Names
+dbl (19): Year, Site, Latitude, Longitude, Active, Atl_eDNA_Centered, Atl_eD...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 20
+   Year  Site Latitude Longitude Active Atl_eDNA_Centered Atl_eDNA_Ct
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;
+1  2016     1     50.9     -127.      0            -0.561          NA
+2  2016     2     50.9     -127.      0            -0.561          NA
+3  2016     3     50.9     -127.      0            -0.561          NA
+4  2016     4     50.9     -127.      1            -0.561          NA
+5  2016     5     50.8     -127.      0            -0.561          NA
+6  2016     6     50.8     -127.      0            -0.561          NA
+# ℹ 13 more variables: Microparasite_Spp &lt;dbl&gt;, Microparasite_Spp_Names &lt;chr&gt;,
+#   Binary_Microparasite_Detection &lt;dbl&gt;, Microparasite_Ct_Value &lt;dbl&gt;,
+#   Cell_Vol &lt;dbl&gt;, Viral_Vol &lt;dbl&gt;, Water_Temp &lt;dbl&gt;, Salinity &lt;dbl&gt;,
+#   Turbidity &lt;dbl&gt;, Rep1_Microparasite_Ct &lt;dbl&gt;, Rep2_Microparasite_Ct &lt;dbl&gt;,
+#   Rep1_Atl_Ct &lt;dbl&gt;, Rep2_Atl_Ct &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>detect_micro_para <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Microparasite_Spp <span class="sc">&lt;</span> <span class="dv">23</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Year, Site, Active, Atl_eDNA_Centered, Binary_Microparasite_Detection, Microparasite_Spp, Microparasite_Spp_Names) <span class="sc">%&gt;%</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Microparasite_Spp =</span> <span class="fu">as.factor</span>(Microparasite_Spp)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Year =</span> <span class="fu">as.factor</span>(Year)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Site =</span> <span class="fu">as.factor</span>(Site)) <span class="sc">%&gt;%</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Binary_Microparasite_Detection =</span> <span class="fu">as.factor</span>(Binary_Microparasite_Detection))</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="co">#in dplyr, in the dataset, they said that microparasites spps 1-22 were found, so I filtered and kept all rows where Microparasite_spps were lower than 23. </span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="co">#“We modelled the presence of pathogen DNA as a binary variable ( present or absent) per site using a generalized linear mixed-effects model (GLMM) with a binomial error distribution, that included fixed effects for farm activity (active versus empty) or Atlantic salmon eDNA (continuous), and random effects for site (intercept) and species (intercept and slope).”</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a><span class="co">#Binary_microparasite_detection, Site, year, fixed effects - Active (farm activity), atlantic salmon eDNA (Atl_eDNA_Centered), random effects (site and species), Microparasite_Spp, Microparasite_Spp_Names</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="co">#then need to winnow down the data set to include only the variables needed in the model.</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a><span class="co">#now make the models needed using the glmmTMB package as specified in the paper. </span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="co">#create a null model with only the random effects</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="co">#the random effects are site and species and year this samples were taken.</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>m_null <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(Binary_Microparasite_Detection <span class="sc">~</span> Year<span class="dv">-1</span> <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>Site) <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>Microparasite_Spp), <span class="at">family =</span> <span class="st">"binomial"</span>, <span class="at">data =</span> detect_micro_para)</span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_null)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: binomial  ( logit )
+Formula:          
+Binary_Microparasite_Detection ~ Year - 1 + (1 | Site) + (1 |  
+    Microparasite_Spp)
+Data: detect_micro_para
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1456.6    1484.9    -723.3    1446.6      2107 
+
+Random effects:
+
+Conditional model:
+ Groups            Name        Variance Std.Dev.
+ Site              (Intercept) 0.2773   0.5266  
+ Microparasite_Spp (Intercept) 3.5342   1.8799  
+Number of obs: 2112, groups:  Site, 58; Microparasite_Spp, 22
+
+Conditional model:
+         Estimate Std. Error z value Pr(&gt;|z|)    
+Year2016  -3.3568     0.4477  -7.498 6.48e-14 ***
+Year2017  -1.7215     0.4527  -3.803 0.000143 ***
+Year2018  -1.4879     0.4292  -3.466 0.000527 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#model exploring the effect of site status on the detection of microparasites</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>m_activity <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(Binary_Microparasite_Detection <span class="sc">~</span> Year<span class="dv">-1</span> <span class="sc">+</span> Active <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>Site) <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>Microparasite_Spp), <span class="at">family =</span> <span class="st">"binomial"</span>, <span class="at">data =</span> detect_micro_para)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_activity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: binomial  ( logit )
+Formula:          
+Binary_Microparasite_Detection ~ Year - 1 + Active + (1 | Site) +  
+    (1 | Microparasite_Spp)
+Data: detect_micro_para
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1440.0    1473.9    -714.0    1428.0      2106 
+
+Random effects:
+
+Conditional model:
+ Groups            Name        Variance Std.Dev.
+ Site              (Intercept) 0.2294   0.479   
+ Microparasite_Spp (Intercept) 3.6064   1.899   
+Number of obs: 2112, groups:  Site, 58; Microparasite_Spp, 22
+
+Conditional model:
+         Estimate Std. Error z value Pr(&gt;|z|)    
+Year2016  -3.6484     0.4588  -7.951 1.84e-15 ***
+Year2017  -2.1103     0.4653  -4.535 5.76e-06 ***
+Year2018  -1.8396     0.4414  -4.168 3.08e-05 ***
+Active     0.7515     0.1764   4.261 2.03e-05 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co">#model exploring the effect of presence of salmon eDNA on the detection of microparasites</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>m_salmon_eDNA <span class="ot">&lt;-</span> <span class="fu">glmmTMB</span>(Binary_Microparasite_Detection <span class="sc">~</span> Year<span class="dv">-1</span> <span class="sc">+</span> Atl_eDNA_Centered <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>Site) <span class="sc">+</span>(<span class="dv">1</span><span class="sc">|</span>Microparasite_Spp), <span class="at">family =</span> <span class="st">"binomial"</span>, <span class="at">data =</span> detect_micro_para)</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m_salmon_eDNA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: binomial  ( logit )
+Formula:          
+Binary_Microparasite_Detection ~ Year - 1 + Atl_eDNA_Centered +  
+    (1 | Site) + (1 | Microparasite_Spp)
+Data: detect_micro_para
+
+      AIC       BIC    logLik -2*log(L)  df.resid 
+   1433.7    1467.6    -710.8    1421.7      2106 
+
+Random effects:
+
+Conditional model:
+ Groups            Name        Variance Std.Dev.
+ Site              (Intercept) 0.2209   0.470   
+ Microparasite_Spp (Intercept) 3.6401   1.908   
+Number of obs: 2112, groups:  Site, 58; Microparasite_Spp, 22
+
+Conditional model:
+                  Estimate Std. Error z value Pr(&gt;|z|)    
+Year2016          -3.41164    0.45343  -7.524 5.31e-14 ***
+Year2017          -1.66092    0.45568  -3.645 0.000267 ***
+Year2018          -1.50442    0.43390  -3.467 0.000526 ***
+Atl_eDNA_Centered  0.41643    0.08462   4.921 8.62e-07 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#compare site status model and salmon eDNA model to the null model</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>bbmle<span class="sc">::</span><span class="fu">AICctab</span>(m_salmon_eDNA, m_activity, m_null, <span class="at">logLik=</span>T,<span class="at">base=</span><span class="cn">TRUE</span>, <span class="at">weights=</span><span class="cn">TRUE</span>, <span class="at">nobs=</span><span class="dv">134</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              logLik AICc   dLogLik dAICc  df weight
+m_salmon_eDNA -710.8 1434.3   12.5     0.0 6  0.959 
+m_activity    -714.0 1440.6    9.3     6.3 6  0.041 
+m_null        -723.3 1457.1    0.0    22.8 5  &lt;0.001</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>model_output <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/model_output.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 3 Columns: 4
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr (1): Model
+dbl (3): Log Likelihood, dAICc, weight
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(model_output)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Log Likelihood</th>
+<th style="text-align: right;">dAICc</th>
+<th style="text-align: right;">weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Atlantic salmon eDNA</td>
+<td style="text-align: right;">-710.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.959</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Site Status</td>
+<td style="text-align: right;">-714.0</td>
+<td style="text-align: right;">6.3</td>
+<td style="text-align: right;">0.041</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Null Model</td>
+<td style="text-align: right;">-723.3</td>
+<td style="text-align: right;">22.8</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Table 1. A Summary of fit of generalized linear mixed effects models from multi-year analysis. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="reanalysis-of-association-between-pathogen-edna-detections-and-salmon-farm-status-and-relative-atlantic-salmon-edna-concentrations-by-odds-ratio-and-95-confidence-interval." class="level2">
+<h2 class="anchored" data-anchor-id="reanalysis-of-association-between-pathogen-edna-detections-and-salmon-farm-status-and-relative-atlantic-salmon-edna-concentrations-by-odds-ratio-and-95-confidence-interval.">Reanalysis of association between pathogen eDNA detections and salmon farm status and relative Atlantic salmon eDNA concentrations by odds ratio and 95% confidence interval.</h2>
+<p>This analysis was derived from the GLMMs that I previously made. Again my results support the conclusions the authors made, that there was a higher probability of detecting pathogens near active salmon farms than inactive salmon farms and where atlantic samlon eDNA is more abundant. However again the numbers I got are different from the ones reported in the paper. This isn’t all that surprising of a result as the estimates and standard errors derived in the model that I created are different from the ones reported in the papers. This replication was successful as it did still achieve the same conclusions the authors drew for their study. While these analysis were discussed in the data analysis methodology, there was no accompanying R code provided to replicate this data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#calculate the odds ratio and 95% confidence interval derived from the GLMM to quantify the strength and direction of the association between pathogen eDNA detections and salmon farm status and relative Atlantic salmon eDNA concentration. </span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co">#summarize the estimate and SE from the models using summarise_model function from mixedup</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>site_status_r <span class="ot">&lt;-</span> mixedup<span class="sc">::</span><span class="fu">summarise_model</span>(m_activity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning: There was 1 warning in `dplyr::mutate()`.
+ℹ In argument: `dplyr::across(function(x) is.numeric(x), round, digits =
+  digits)`.
+Caused by warning:
+! The `...` argument of `across()` is deprecated as of dplyr 1.1.0.
+Supply arguments directly to `.fns` through an anonymous function instead.
+
+  # Previously
+  across(a:b, mean, na.rm = TRUE)
+
+  # Now
+  across(a:b, \(x) mean(x, na.rm = TRUE))
+ℹ The deprecated feature was likely used in the mixedup package.
+  Please report the issue at &lt;https://github.com/m-clark/mixedup/issues&gt;.</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Variance Components:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Group    Effect Variance   SD SD_2.5 SD_97.5 Var_prop
+              Site Intercept     0.23 0.48   0.31    0.75     0.06
+ Microparasite_Spp Intercept     3.61 1.90   1.38    2.61     0.94</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Fixed Effects:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Term Value   SE     Z P_value Lower_2.5 Upper_97.5
+ Year2016 -3.65 0.46 -7.95    0.00     -4.55      -2.75
+ Year2017 -2.11 0.47 -4.54    0.00     -3.02      -1.20
+ Year2018 -1.84 0.44 -4.17    0.00     -2.70      -0.97
+   Active  0.75 0.18  4.26    0.00      0.41       1.10</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>salmon_eDNA_e <span class="ot">&lt;-</span> mixedup<span class="sc">::</span><span class="fu">summarise_model</span>(m_salmon_eDNA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Variance Components:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             Group    Effect Variance   SD SD_2.5 SD_97.5 Var_prop
+              Site Intercept     0.22 0.47   0.30    0.74     0.06
+ Microparasite_Spp Intercept     3.64 1.91   1.39    2.62     0.94</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Fixed Effects:</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>              Term Value   SE     Z P_value Lower_2.5 Upper_97.5
+          Year2016 -3.41 0.45 -7.52    0.00     -4.30      -2.52
+          Year2017 -1.66 0.46 -3.64    0.00     -2.55      -0.77
+          Year2018 -1.50 0.43 -3.47    0.00     -2.35      -0.65
+ Atl_eDNA_Centered  0.42 0.08  4.92    0.00      0.25       0.58</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co">#calculating the odds ratio and 95% CI for activity</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>beta_a <span class="ot">&lt;-</span> <span class="fl">0.75</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>se_a <span class="ot">&lt;-</span> <span class="fl">0.18</span></span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>(or_a <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta_a))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.117</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>(lower_ci_a <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta_a <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se_a))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.487653</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>(upper_ci_a <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta_a <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se_a))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.012589</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co">#calculating the odds ratio and 95% CI of salmon_eDNA</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>beta_s <span class="ot">&lt;-</span> <span class="fl">0.42</span></span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>se_s <span class="ot">&lt;-</span> <span class="fl">0.08</span></span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>(or_s <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta_s))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.521962</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>(lower_ci_s <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta_s <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se_s))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.301087</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>(upper_ci_s <span class="ot">&lt;-</span> <span class="fu">exp</span>(beta_s <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se_s))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.780332</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Table 2. Parameter estimates and standard error estimates from fitted GLMM's</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     Model              Beta     SE    Odds Ratios     95% CI</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="co">#  Site Status           0.75    0.18      2.18       1.49, 3.01</span></span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Atlantic salmon eDNA   0.42    0.08      1.52       1.30, 1.78</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="summary-statistics-for-temperature-salinity-and-secchi-disc-measurements-across-sampling-sites-and-sampling-years." class="level2">
+<h2 class="anchored" data-anchor-id="summary-statistics-for-temperature-salinity-and-secchi-disc-measurements-across-sampling-sites-and-sampling-years.">Summary statistics for temperature, salinity, and Secchi disc measurements across sampling sites and sampling years.</h2>
+<p>This replication was also successful and I even got some of the same numbers that were reported in the original paper. As with all the other replications I completed some of the numbers differed slightly but all the significance was the same across all data that was replicated. This data showed that there were not differences between environmental parameters from the active and inactive sites sampled within years. This data was reported in the results section but there was no mention in the methodology section of how this was calculated or analyzed. They did not even mention that they did two-sample t-tests in the paper. In addition to not mentioning these analysis in the paper, there was no reported R code and a lot of data wrangling needed to be completed so that I could replicate this analysis. Some of the information may have been lost in the process of data wrangling and which most likely the reason that some of the numbers I got were slightly different.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/Shea_Supp_Data_File.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 5226 Columns: 20
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: ","
+chr  (1): Microparasite_Spp_Names
+dbl (19): Year, Site, Latitude, Longitude, Active, Atl_eDNA_Centered, Atl_eD...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 20
+   Year  Site Latitude Longitude Active Atl_eDNA_Centered Atl_eDNA_Ct
+  &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;             &lt;dbl&gt;       &lt;dbl&gt;
+1  2016     1     50.9     -127.      0            -0.561          NA
+2  2016     2     50.9     -127.      0            -0.561          NA
+3  2016     3     50.9     -127.      0            -0.561          NA
+4  2016     4     50.9     -127.      1            -0.561          NA
+5  2016     5     50.8     -127.      0            -0.561          NA
+6  2016     6     50.8     -127.      0            -0.561          NA
+# ℹ 13 more variables: Microparasite_Spp &lt;dbl&gt;, Microparasite_Spp_Names &lt;chr&gt;,
+#   Binary_Microparasite_Detection &lt;dbl&gt;, Microparasite_Ct_Value &lt;dbl&gt;,
+#   Cell_Vol &lt;dbl&gt;, Viral_Vol &lt;dbl&gt;, Water_Temp &lt;dbl&gt;, Salinity &lt;dbl&gt;,
+#   Turbidity &lt;dbl&gt;, Rep1_Microparasite_Ct &lt;dbl&gt;, Rep2_Microparasite_Ct &lt;dbl&gt;,
+#   Rep1_Atl_Ct &lt;dbl&gt;, Rep2_Atl_Ct &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "Year"                           "Site"                          
+ [3] "Latitude"                       "Longitude"                     
+ [5] "Active"                         "Atl_eDNA_Centered"             
+ [7] "Atl_eDNA_Ct"                    "Microparasite_Spp"             
+ [9] "Microparasite_Spp_Names"        "Binary_Microparasite_Detection"
+[11] "Microparasite_Ct_Value"         "Cell_Vol"                      
+[13] "Viral_Vol"                      "Water_Temp"                    
+[15] "Salinity"                       "Turbidity"                     
+[17] "Rep1_Microparasite_Ct"          "Rep2_Microparasite_Ct"         
+[19] "Rep1_Atl_Ct"                    "Rep2_Atl_Ct"                   </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co">#data wrangling to be able to take the mean and SD of water temp, salinity and turbidity</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>d2 <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Year, Site, Water_Temp, Salinity, Turbidity, Active)<span class="sc">%&gt;%</span></span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Year, Active)<span class="sc">%&gt;%</span></span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Turbidity)<span class="sc">%&gt;%</span></span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_water_temp =</span> <span class="fu">mean</span>(Water_Temp),</span>
+<span id="cb67-8"><a href="#cb67-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_salinity =</span> <span class="fu">mean</span>(Salinity),</span>
+<span id="cb67-9"><a href="#cb67-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_turbidity =</span> <span class="fu">mean</span>(Turbidity),</span>
+<span id="cb67-10"><a href="#cb67-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">water_temp_sd =</span> <span class="fu">sd</span>(Water_Temp),</span>
+<span id="cb67-11"><a href="#cb67-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">salinity_sd =</span> <span class="fu">sd</span>(Salinity),</span>
+<span id="cb67-12"><a href="#cb67-12" aria-hidden="true" tabindex="-1"></a>            <span class="at">Turbidity_sd =</span> <span class="fu">sd</span>(Turbidity))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>`summarise()` has regrouped the output.
+ℹ Summaries were computed grouped by Year and Active.
+ℹ Output is grouped by Year.
+ℹ Use `summarise(.groups = "drop_last")` to silence this message.
+ℹ Use `summarise(.by = c(Year, Active))` for per-operation grouping
+  (`?dplyr::dplyr_by`) instead.</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>d2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 8
+# Groups:   Year [3]
+   Year Active mean_water_temp mean_salinity mean_turbidity water_temp_sd
+  &lt;dbl&gt;  &lt;dbl&gt;           &lt;dbl&gt;         &lt;dbl&gt;          &lt;dbl&gt;         &lt;dbl&gt;
+1  2016      0            8.86          28.7          11.3          0.479
+2  2016      1            8.79          29.0          11.3          0.336
+3  2017      0           12.5           27.5           6.78         1.37 
+4  2017      1           13.1           25.5           6.67         2.11 
+5  2018      0           12.9           26.3           7.59         2.32 
+6  2018      1           12.5           26.3           7.63         1.95 
+# ℹ 2 more variables: salinity_sd &lt;dbl&gt;, Turbidity_sd &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>d3 <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Year, Site, Water_Temp, Salinity, Turbidity, Active)<span class="sc">%&gt;%</span></span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Year)<span class="sc">%&gt;%</span></span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(Turbidity)<span class="sc">%&gt;%</span></span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_water_temp =</span> <span class="fu">mean</span>(Water_Temp),</span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_salinity =</span> <span class="fu">mean</span>(Salinity),</span>
+<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">mean_turbidity =</span> <span class="fu">mean</span>(Turbidity),</span>
+<span id="cb71-8"><a href="#cb71-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">water_temp_sd =</span> <span class="fu">sd</span>(Water_Temp),</span>
+<span id="cb71-9"><a href="#cb71-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">salinity_sd =</span> <span class="fu">sd</span>(Salinity),</span>
+<span id="cb71-10"><a href="#cb71-10" aria-hidden="true" tabindex="-1"></a>            <span class="at">Turbidity_sd =</span> <span class="fu">sd</span>(Turbidity))</span>
+<span id="cb71-11"><a href="#cb71-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb71-12"><a href="#cb71-12" aria-hidden="true" tabindex="-1"></a>d3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 7
+   Year mean_water_temp mean_salinity mean_turbidity water_temp_sd salinity_sd
+  &lt;dbl&gt;           &lt;dbl&gt;         &lt;dbl&gt;          &lt;dbl&gt;         &lt;dbl&gt;       &lt;dbl&gt;
+1  2016            8.83          28.8          11.3          0.435        1.41
+2  2017           12.9           26.2           6.70         1.91         4.84
+3  2018           12.7           26.3           7.61         2.17         4.96
+# ℹ 1 more variable: Turbidity_sd &lt;dbl&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="co"># two sample t-tests to test for differences between active and inactive sites of varying environmental variables</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>d5 <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">"yearsite"</span> <span class="ot">=</span> <span class="fu">paste</span>(Year, Site)) <span class="sc">%&gt;%</span></span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(yearsite, Water_Temp, Salinity, Turbidity, Active, Year) <span class="sc">%&gt;%</span></span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Year <span class="sc">==</span> <span class="st">"2016"</span>)</span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Water_Temp <span class="sc">~</span> Active, <span class="at">data =</span> d5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Water_Temp by Active
+t = 0.42608, df = 51.512, p-value = 0.6718
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -0.1745007  0.2685547
+sample estimates:
+mean in group 0 mean in group 1 
+       8.827027        8.780000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Salinity <span class="sc">~</span> Active, <span class="at">data =</span> d5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Salinity by Active
+t = -1.352, df = 42.06, p-value = 0.1836
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -1.3109634  0.2590715
+sample estimates:
+mean in group 0 mean in group 1 
+       28.55405        29.08000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Turbidity <span class="sc">~</span> Active, <span class="at">data =</span> d5)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Turbidity by Active
+t = 0.029219, df = 33.319, p-value = 0.9769
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -2.398568  2.468492
+sample estimates:
+mean in group 0 mean in group 1 
+       11.29286        11.25789 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>d6 <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">"yearsite"</span> <span class="ot">=</span> <span class="fu">paste</span>(Year, Site)) <span class="sc">%&gt;%</span></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(yearsite, Water_Temp, Salinity, Turbidity, Active, Year) <span class="sc">%&gt;%</span></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Year <span class="sc">==</span> <span class="st">"2017"</span>)</span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-7"><a href="#cb79-7" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Water_Temp <span class="sc">~</span> Active, <span class="at">data =</span> d6)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Water_Temp by Active
+t = -0.68952, df = 21.842, p-value = 0.4978
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -2.022304  1.013416
+sample estimates:
+mean in group 0 mean in group 1 
+       12.58889        13.09333 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Salinity <span class="sc">~</span> Active, <span class="at">data =</span> d6)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Salinity by Active
+t = 0.7476, df = 21.358, p-value = 0.4629
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -2.387667  5.072112
+sample estimates:
+mean in group 0 mean in group 1 
+       26.82222        25.48000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Turbidity <span class="sc">~</span> Active, <span class="at">data =</span> d6)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Turbidity by Active
+t = 0.061271, df = 10.712, p-value = 0.9523
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -3.796060  4.012726
+sample estimates:
+mean in group 0 mean in group 1 
+       6.775000        6.666667 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>d7 <span class="ot">&lt;-</span> d <span class="sc">%&gt;%</span></span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">"yearsite"</span> <span class="ot">=</span> <span class="fu">paste</span>(Year, Site)) <span class="sc">%&gt;%</span></span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(yearsite, Water_Temp, Salinity, Turbidity, Active, Year) <span class="sc">%&gt;%</span></span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Year <span class="sc">==</span> <span class="st">"2018"</span>)</span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Water_Temp <span class="sc">~</span> Active, <span class="at">data =</span> d7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Water_Temp by Active
+t = 0.48746, df = 50.956, p-value = 0.628
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -0.9068938  1.4885030
+sample estimates:
+mean in group 0 mean in group 1 
+       12.82414        12.53333 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Salinity <span class="sc">~</span> Active, <span class="at">data =</span> d7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Salinity by Active
+t = 0.089423, df = 50.42, p-value = 0.9291
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -2.657425  2.905126
+sample estimates:
+mean in group 0 mean in group 1 
+       26.46552        26.34167 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(Turbidity <span class="sc">~</span> Active, <span class="at">data =</span> d7)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  Turbidity by Active
+t = -0.041265, df = 46.593, p-value = 0.9673
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -1.880930  1.805335
+sample estimates:
+mean in group 0 mean in group 1 
+       7.589286        7.627083 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>summary_stats_table <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/summary_stats.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>New names:
+Rows: 13 Columns: 6
+── Column specification
+──────────────────────────────────────────────────────── Delimiter: "," chr
+(1): Sites dbl (4): Year, Water Temperature Mean, Salinity Mean, Mean Turbidity
+lgl (1): ...6
+ℹ Use `spec()` to retrieve the full column specification for this data. ℹ
+Specify the column types or set `show_col_types = FALSE` to quiet this message.
+• `` -&gt; `...6`</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>summary_stats_table <span class="ot">&lt;-</span> summary_stats_table <span class="sc">%&gt;%</span></span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(<span class="st">"...6"</span>))</span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(summary_stats_table, <span class="at">align =</span> <span class="st">"ccccc"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 22%">
+<col style="width: 30%">
+<col style="width: 18%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Year</th>
+<th style="text-align: center;">Sites</th>
+<th style="text-align: center;">Water Temperature Mean</th>
+<th style="text-align: center;">Salinity Mean</th>
+<th style="text-align: center;">Mean Turbidity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2016</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;">8.8300</td>
+<td style="text-align: center;">28.8000</td>
+<td style="text-align: center;">11.3000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2016</td>
+<td style="text-align: center;">Active</td>
+<td style="text-align: center;">8.7900</td>
+<td style="text-align: center;">29.0000</td>
+<td style="text-align: center;">11.3000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2016</td>
+<td style="text-align: center;">Inactive</td>
+<td style="text-align: center;">8.8600</td>
+<td style="text-align: center;">28.7000</td>
+<td style="text-align: center;">11.3000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2016</td>
+<td style="text-align: center;">t-test (p-value)</td>
+<td style="text-align: center;">0.6718</td>
+<td style="text-align: center;">0.1836</td>
+<td style="text-align: center;">0.9769</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2017</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;">12.9000</td>
+<td style="text-align: center;">26.2000</td>
+<td style="text-align: center;">6.7000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2017</td>
+<td style="text-align: center;">Active</td>
+<td style="text-align: center;">13.1000</td>
+<td style="text-align: center;">25.5000</td>
+<td style="text-align: center;">6.6700</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2017</td>
+<td style="text-align: center;">Inactive</td>
+<td style="text-align: center;">12.5000</td>
+<td style="text-align: center;">27.5000</td>
+<td style="text-align: center;">6.7800</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2017</td>
+<td style="text-align: center;">t-test (p-value)</td>
+<td style="text-align: center;">0.4978</td>
+<td style="text-align: center;">0.4629</td>
+<td style="text-align: center;">0.9523</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2018</td>
+<td style="text-align: center;">All</td>
+<td style="text-align: center;">12.7000</td>
+<td style="text-align: center;">26.3000</td>
+<td style="text-align: center;">7.6100</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2018</td>
+<td style="text-align: center;">Active</td>
+<td style="text-align: center;">12.5000</td>
+<td style="text-align: center;">26.3000</td>
+<td style="text-align: center;">7.6300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2018</td>
+<td style="text-align: center;">Inactive</td>
+<td style="text-align: center;">12.9000</td>
+<td style="text-align: center;">26.3000</td>
+<td style="text-align: center;">7.5900</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2018</td>
+<td style="text-align: center;">t-test (p-value)</td>
+<td style="text-align: center;">0.6280</td>
+<td style="text-align: center;">0.9291</td>
+<td style="text-align: center;">0.9673</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">NA</td>
+<td style="text-align: center;">NA</td>
+<td style="text-align: center;">NA</td>
+<td style="text-align: center;">NA</td>
+<td style="text-align: center;">NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="dictionary">Dictionary</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>dictionary <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/dict_variables.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a>pathogen_abbr <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/pathogen_abbr.csv"</span>, <span class="at">col_names =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb94-4"><a href="#cb94-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(dictionary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 92%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variables:</th>
+<th style="text-align: left;">Description:</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Year</td>
+<td style="text-align: left;">Sampling year that each sample was collected.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Site</td>
+<td style="text-align: left;">Site code corresponding to the identity of unique sites.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Latitude</td>
+<td style="text-align: left;">Site latitude (degrees)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Longitude</td>
+<td style="text-align: left;">Site longitude (degrees)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Active</td>
+<td style="text-align: left;">Salmon farm status of each site at the time of sample collection (1- site contained an active salmon farm; 0- site did not contain an active salmon farm at the time of sampling)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Atl_eDNA_Centered</td>
+<td style="text-align: left;">Transformed Atlantic salmon eDNA values used in GLMMs. (Inverse of Ct-values were calculated. Inverse Ct-values were centered within each sampling season using the mean and sd calculated for that season. The mean (calculated within each season) was subtracted from each inverse Ct-value and this difference was divided by the standard deviation (calculated within each season).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Atl_eDNA_Ct</td>
+<td style="text-align: left;">Mean Atlantic salmon eDNA Ct-values (from duplicate raw Ct-values extracted from qPCR run)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Microparasite_Spp</td>
+<td style="text-align: left;">A unique factor assigned to each microparasite species used to model microparasite-level effects within GLMMs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Microparasite_Spp_Names</td>
+<td style="text-align: left;">Genus and species for each microparasite surveyed (see below for full microparasite name)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Binary_Microparasite_Detection</td>
+<td style="text-align: left;">Binary microparasite detections used in GLMMs, based those sites at which each species was observed based on qPCR results</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Microparasite_Ct_Value</td>
+<td style="text-align: left;">Mean microparasite Ct-value (from duplicate raw Ct-values extracted from qPCR run) that correspond to the binary detections used in GLMM models</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cell_Vol</td>
+<td style="text-align: left;">The volume of raw seawater passed through 0.22??m filters to assess cellular (&gt;0.22??m) size fraction microparasites (and Atlantic salmon eDNA)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Viral_Vol</td>
+<td style="text-align: left;">The volume of FeCl-treated 0.22??m filtrate passed through 0.8??m polycarbonate filters to assess sub-cellular (&lt;0.22??m) size fraction microparasites (ie. viruses)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Water_Temp</td>
+<td style="text-align: left;">Measured seawater temperatures (degrees Celcius) taken at sampling depth (2m) at the time of sampling</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Salinity</td>
+<td style="text-align: left;">Measured seawater salinity (PPT; parts per thousand) taken at sampling depth (2m) at the time of sampling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Turbidity</td>
+<td style="text-align: left;">Approximation of seawater turbidity; the depth (m) at which a secchi disc could no longer be observed from the surface recorded at the time of sampling</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Microparasite_rep1_Ct</td>
+<td style="text-align: left;">Raw Ct-value from one of the duplicate qPCR reactions that was used to calculate mean microparasite eDNA Ct</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Microparasite_rep2_Ct</td>
+<td style="text-align: left;">Raw Ct-value from one of the duplicate qPCR reactions that was used to calculate mean microparasite eDNA Ct</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Atl_eDNA_rep1_Ct</td>
+<td style="text-align: left;">Raw Ct-value from one of two duplicate qPCR reactions that was used to calculate mean Atlantic salmon eDNA Ct</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Atl_eDNA_rep2_Ct</td>
+<td style="text-align: left;">Raw Ct-value from one of the duplicate qPCR reactions that was used to calculate mean Atlantic salmon eDNA Ct</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(pathogen_abbr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 71%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pathogen Abbreviation:</th>
+<th style="text-align: left;">Unabbreviated Species Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">I_hoferi</td>
+<td style="text-align: left;">Ichthyophonus hoferi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K_thyrsites</td>
+<td style="text-align: left;">Kudoa thyrsites</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P_pseudobranchicola</td>
+<td style="text-align: left;">Parvicapsula pseudobranchicola</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P_kabatai</td>
+<td style="text-align: left;">Parvicapsula kabatai</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F_margolisi</td>
+<td style="text-align: left;">Facilispora margolisi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D_lepeophtherii</td>
+<td style="text-align: left;">Desmozoon lepeophtherii (syn. Paranucleospora theridion)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">F_psychrophilum</td>
+<td style="text-align: left;">Flavobacterium psychrophilum</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">V_anguillarum</td>
+<td style="text-align: left;">Vibrio anguillarum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">V_salmonicida</td>
+<td style="text-align: left;">Vibrio salmonicida</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T_maritimum</td>
+<td style="text-align: left;">Tenacibaculum maritimum</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Y_ruckerii</td>
+<td style="text-align: left;">Yersinia ruckeri</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C_S_salmonis</td>
+<td style="text-align: left;">Cand. Syngnamydia salmonis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P_salmonis</td>
+<td style="text-align: left;">Piscirickettsia salmonis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">M_viscosa</td>
+<td style="text-align: left;">Moritella viscosa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C_B_cysticola</td>
+<td style="text-align: left;">Cand. Branchiomonas cysticola</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VEN</td>
+<td style="text-align: left;">Erythrocytic necrosis virus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PRV</td>
+<td style="text-align: left;">Piscine orthoreovirus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">VER</td>
+<td style="text-align: left;">Encephalopathy and retinopathy virus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CTV</td>
+<td style="text-align: left;">Cutthroat trout virus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pNarnaV</td>
+<td style="text-align: left;">Putative narna-like virus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ASCV</td>
+<td style="text-align: left;">Atlantic salmon Calicivirus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPAV_2</td>
+<td style="text-align: left;">Salmon pescarenavirus 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">S_destructens</td>
+<td style="text-align: left;">Sphaerothecum destructuens</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N_salmonicola</td>
+<td style="text-align: left;">Nanophyetus salmincola</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">N_perurans</td>
+<td style="text-align: left;">Neoparamoeba perurans</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">I_multifiliis</td>
+<td style="text-align: left;">Ichthyophthirius multifiliis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">M_arcticus</td>
+<td style="text-align: left;">Myxobolus arcticus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">M_insidiosus</td>
+<td style="text-align: left;">Myxobolus insidiosus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P_minibicornis</td>
+<td style="text-align: left;">Parvicapsula minibicornis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">L_salmonae</td>
+<td style="text-align: left;">Loma salmonae</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">N_salmonis</td>
+<td style="text-align: left;">Nucleospora salmonis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pch_salmonis</td>
+<td style="text-align: left;">Piscichlamydia salmonis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R_salmoninarum</td>
+<td style="text-align: left;">Renibacterium salmoninarum</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A_salmonicida</td>
+<td style="text-align: left;">Aeromonas salmonicida</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NidoV</td>
+<td style="text-align: left;">Pacific salmon nidovirus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pTotiV</td>
+<td style="text-align: left;">Putative totivirus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PSPV</td>
+<td style="text-align: left;">Pacific salmon parvovirus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPAV_1</td>
+<td style="text-align: left;">Salmon pescarenavirus 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aqua_reoV</td>
+<td style="text-align: left;">Chinook aquareovirus</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

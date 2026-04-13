@@ -1,0 +1,42 @@
+agent,classification,organism
+Eukaryote,Chordata,Salmo salar
+Eukaryote,Chordata,Salmo salar
+Eukaryote,Choanozoa,Sphaerothecum destructuens
+Eukaryote,Choanozoa,Ichthyophonus hoferi
+Eukaryote,Platyhelminthes,Nanophyetus salmincola
+Eukaryote,Eudiscosea,Neoparamoeba perurans
+Eukaryote,Ciliophora,Ichthyophthirius multifiliis
+Eukaryote,Myxozoa,Myxobolus arcticus
+Eukaryote,Myxozoa,Myxobolus insidiosus
+Eukaryote,Myxozoa,Kudoa thyrsites
+Eukaryote,Myxozoa,Parvicapsula pseudobranchicola
+Eukaryote,Myxozoa,Parvicapsula kabatai
+Eukaryote,Myxozoa,Parvicapsula minibicornis
+Eukaryote,Microsporidia,Facilispora margolisi
+Eukaryote,Microsporidia,Loma salmonae
+Eukaryote,Microsporidia,Nucleospora salmonis
+Eukaryote,Microsporidia,Desmozoon lepeophtherii
+Eukaryote,Bacteroidetes,Flavobacterium psychrophilum
+Eukaryote,Bacteroidetes,Vibrio anguillarum
+Eukaryote,Bacteroidetes,Vibrio salmonicida
+Eukaryote,Bacteroidetes,Tenacibaculum maritimum
+Eukaryote,Bacteroidetes,Yersinia ruckeri
+Eukaryote,Chlamydiae,Piscichlamydia salmonis
+Eukaryote,Chlamydiae,Cand. Syngnamydia salmonis
+Bacterium,Proteobacteria,Aeromonas salmonicida
+Bacterium,Proteobacteria,Piscirickettsia salmonis
+Bacterium,Proteobacteria,Moritella viscosa
+Bacterium,Proteobacteria,Cand. Branchiomonas cysticola
+Bacterium,Actinobacteria,Renibacterium salmoninarum
+Virus,Group I: dsDNA,Erythrocytic necrosis virus
+Virus,Group II: ssDNA,Pacific salmon parvovirus
+Virus,Group III:dsRNA,Piscine orthoreovirus
+Virus,Group III:dsRNA,Putative totivirus
+Virus,Group III:dsRNA,Chinook aquareovirus
+Virus,Group IV: +ssRNA,Encephalopathy and retinopathy virus
+Virus,Group IV: +ssRNA,Pacific salmon nidovirus
+Virus,Group IV: +ssRNA,Cutthroat trout virus
+Virus,Group IV: +ssRNA,Putative narna-like virus
+Virus,Group IV: +ssRNA,Atlantic salmon Calicivirus
+Virus,Group V: -ssRNA,Salmon pescarenavirus 1
+Virus,Group V: -ssRNA,Salmon pescarenavirus 2

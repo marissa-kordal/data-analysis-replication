@@ -1,0 +1,4 @@
+Model,Log Likelihood,dAICc,weight
+Atlantic salmon eDNA,-710.8,0,0.959
+Site Status,-714,6.3,0.041
+Null Model,-723.3,22.8,0
